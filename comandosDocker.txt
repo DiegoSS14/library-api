@@ -1,0 +1,15 @@
+Check Port:
+netstat -aof | findstr 5432
+
+
+# Create Newtork
+docker create network library-network
+
+
+# Rodar container Postgres versão 17.5
+docker run --name librarydb -p 5432:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres -e POSTGRES_DB=library --network library-network -d postgres:17.5
+
+
+# Rodar Pgadmin4
+ run --name pgadmin4 -p 15432:80 -e PGADMIN_DEFAULT_EMAIL=admin@admin.com -e PGADMIN_DEFAULT_PASSWORD=admin --network library-network -d dpage/pgadmin4
+ 
